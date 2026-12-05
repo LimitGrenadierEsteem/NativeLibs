@@ -1,0 +1,13 @@
+{
+  "tag": "v2.4.0",
+  "commit": "7539ae8b6568ad29ed78a753404351daf3b5cca7",
+  "installed": {
+    "amd_fidelityfx_loader_dx12.dll": "e2191d3c0828be45eb8affd4e3ec0378f2293adc345b772a7170edcf3b021ecb",
+    "amd_fidelityfx_upscaler_dx12.dll": "aad4fccccb29084a655f9a4f9f613bd22c8c03fb4a0f8840148cc6543b4ccace"
+  },
+  "native_probe": "exit=0\nGPU: NVIDIA Quadro RTX 4000\nPASS native D3D12 texture footprints: row pitch 1280, total 206336 bytes\nPASS native DXR BLAS prebuild sizing: result 2304, scratch 1664\nFFX query: 0, providers 2\nProvider 3.1.6, id f5a5ca1e00c01006\nProvider 2.3.4, id f5a5ca1e00803004\nFFX context create: 0\nFFX context destroy: 0\nPASS native FidelityFX provider and context lifecycle\n",
+  "backup_verified": true,
+  "removed_xbox_files": [],
+  "activation": "pending source/API migration",
+  "game_launched": false
+}

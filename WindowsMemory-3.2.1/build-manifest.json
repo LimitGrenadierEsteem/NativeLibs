@@ -1,0 +1,84 @@
+{
+  "repository": "https://github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator",
+  "tag": "v3.2.1",
+  "commit": "1753823e86d274ae1a2a55e6b9f9d206c3c30945",
+  "config": "Windows x64 Release with Agility SDK 1.620.2",
+  "original_xmem_exports": [
+    "AnyXboxX_DecodeAllocAttributes",
+    "XMemAlloc",
+    "XMemAllocDefault",
+    "XMemAllocatePhysicalPages",
+    "XMemFree",
+    "XMemFreeDefault",
+    "XMemFreePhysicalPages",
+    "XMemGetAllocationHooks",
+    "XMemGetWorkingSetStatistics",
+    "XMemIsToolsMemAvailable",
+    "XMemMapPhysicalPages",
+    "XMemMapPhysicalPagesScatter",
+    "XMemSetAllocationHooks",
+    "XMemTransferMemory",
+    "XMemVirtualAlloc",
+    "XMemVirtualQuery"
+  ],
+  "allocator_named_export_count": 87,
+  "missing_xmem_exports": [
+    "AnyXboxX_DecodeAllocAttributes",
+    "XMemAlloc",
+    "XMemAllocDefault",
+    "XMemAllocatePhysicalPages",
+    "XMemFree",
+    "XMemFreeDefault",
+    "XMemFreePhysicalPages",
+    "XMemGetAllocationHooks",
+    "XMemGetWorkingSetStatistics",
+    "XMemIsToolsMemAvailable",
+    "XMemMapPhysicalPages",
+    "XMemMapPhysicalPagesScatter",
+    "XMemSetAllocationHooks",
+    "XMemTransferMemory",
+    "XMemVirtualAlloc",
+    "XMemVirtualQuery"
+  ],
+  "hardware_probes": {
+    "shared": "exit=0\nPASS reserve/commit/query/write-watch/release (granularity 4096)\nPASS shared 64 KiB page aliasing, unmap and remap\nGPU: NVIDIA Quadro RTX 4000 (7995 MiB)\nLocal budget: 7227 MiB; GPU upload heaps: no\nPASS VRAM heap suballocation (two 1 MiB buffers in a 16 MiB pool)\nPASS 1 MiB CPU -> VRAM -> CPU round trip\nAllocator local blocks: 1, allocation count: 2\nALL NATIVE MEMORY PROBES PASSED\n",
+    "static": "exit=0\nPASS reserve/commit/query/write-watch/release (granularity 4096)\nPASS shared 64 KiB page aliasing, unmap and remap\nGPU: NVIDIA Quadro RTX 4000 (7995 MiB)\nLocal budget: 7227 MiB; GPU upload heaps: no\nPASS VRAM heap suballocation (two 1 MiB buffers in a 16 MiB pool)\nPASS 1 MiB CPU -> VRAM -> CPU round trip\nAllocator local blocks: 1, allocation count: 2\nALL NATIVE MEMORY PROBES PASSED\n"
+  },
+  "xmem_hle_tests": {
+    "passed": 28,
+    "failed": 0,
+    "ignored": 1,
+    "source_snapshot": "../..//ViceTayRuntime/builds/native-gpu-memory-20261127/source"
+  },
+  "backup_manifest": "C:\\Games\\GTA6.Xbox.v1.0.2.1\\Project-Asteria\\NativePC\\backups\\pre-native-memory-20261127\\manifest.json",
+  "all_original_libraries_unchanged": true,
+  "replacement_installed": false,
+  "game_launched": false,
+  "artifacts": [
+    {
+      "path": "install-shared\\bin\\D3D12MA.dll",
+      "bytes": 108032,
+      "sha256": "8ff8d1cb2520f8c435323e814cccf22af43cc30e786b05ed14b54538b4a000dd"
+    },
+    {
+      "path": "install-shared\\lib\\D3D12MA.lib",
+      "bytes": 39296,
+      "sha256": "eedf8c19f1dfb04a23c4d6d180c502860946d8ee52e65d0caa8d08c0dd91d101"
+    },
+    {
+      "path": "install-static\\lib\\D3D12MA.lib",
+      "bytes": 621062,
+      "sha256": "d1268d1836b34c9d99d49065d7d47eab69694ae7295fa40c9e7252d2945d3393"
+    },
+    {
+      "path": "build-probe\\Release\\memory-probe-shared.exe",
+      "bytes": 33280,
+      "sha256": "4eb77714c331b8fb833c3975434791cc2ecc8b358e99ddaace5611df275426bf"
+    },
+    {
+      "path": "build-probe\\Release\\memory-probe-static.exe",
+      "bytes": 81920,
+      "sha256": "e68b61e545af59016763892ca82f5bba93e332a84df282562b1f1c80a2b7b69d"
+    }
+  ]
+}

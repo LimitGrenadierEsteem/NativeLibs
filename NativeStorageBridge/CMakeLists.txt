@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.25)
+project(AsteriaNativeStorage LANGUAGES CXX)
+set(SDK "${CMAKE_CURRENT_SOURCE_DIR}/../DirectStorage-1.3.0/sdk/native")
+add_library(NativeStorage SHARED storage.cpp)
+enable_language(RC)
+include("../cmake/SunwardVersion.cmake")
+sunward_version(NativeStorage "0.1.0.0" "Sunward Native DirectStorage Bridge" "NativeStorage.dll")
+target_compile_features(NativeStorage PRIVATE cxx_std_17)
+target_include_directories(NativeStorage PRIVATE "${SDK}/include")
+target_link_libraries(NativeStorage PRIVATE "${SDK}/lib/x64/dstorage.lib")
+add_executable(native_storage_probe probe.cpp)
+target_compile_features(native_storage_probe PRIVATE cxx_std_17)
+target_link_libraries(native_storage_probe PRIVATE NativeStorage)
+add_custom_command(TARGET native_storage_probe POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different "${SDK}/bin/x64/dstorage.dll" "$<TARGET_FILE_DIR:native_storage_probe>/dstorage.dll"
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different "${SDK}/bin/x64/dstoragecore.dll" "$<TARGET_FILE_DIR:native_storage_probe>/dstoragecore.dll")

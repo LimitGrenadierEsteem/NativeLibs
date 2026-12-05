@@ -1,0 +1,159 @@
+{
+  "schema": "sunward.game_adapter_evidence.v1",
+  "report_date": "2026-12-01",
+  "timezone": "Europe/Moscow",
+  "purpose": "Research evidence; not a runtime adapter manifest or capability authorization",
+  "runtime_consumes_this_document": false,
+  "executable": {
+    "file": "game_scarlett_master.exe",
+    "size_bytes": 120181760,
+    "sha256": "b8f1cf02f3e843fe391ac6e2dc894ed3726dba387100ed647c19aaa81fb45e23",
+    "blake3": "0f74e44f2fef3890197f654815632aa8bdf41afb82bdee38ab4f1345c8e7d182",
+    "unchanged_during_streaming_hash": true,
+    "independent_runtime_inspect_blake3_match": true,
+    "reviewed_pc_auto_profile_sha256_match": true,
+    "historical_runtime_stdout_blake3_match": true,
+    "observation_scope": "On-disk runtime input; not proof of the state of a running process",
+    "codeview": {
+      "pdb_basename": "game_scarlett_master.pdb",
+      "symbol_key": "2A6912BAEB4F427F4C4C44205044422E1",
+      "matching_pdb_verified": false
+    },
+    "stability_check": "File size and modification time compared before and after the streaming read"
+  },
+  "source_catalog": {
+    "path": "engine/crates/scarlett-game/src/lib.rs",
+    "label": "Scarlett 1.0.2.1 / PC auto-profile (gameplay ABI unverified)",
+    "recognition_scope": "Executable identity only",
+    "validation_command": "cargo check --locked -p scarlett-game",
+    "validation_exit_code": 0
+  },
+  "gameplay_adapter": {
+    "status": "blocked_by_missing_contracts",
+    "enabled_capabilities": [],
+    "reserved_queries": [
+      "sunward.entity",
+      "sunward.player",
+      "sunward.world"
+    ],
+    "query_result_for_valid_reserved_query": "SUNWARD_NOT_READY",
+    "query_preconditions": [
+      "Owner thread",
+      "Valid current callback context",
+      "Valid reserved name, nonzero major, non-null output pointer"
+    ],
+    "implementation_source": "NativePC/NativeScriptHook/src/api.cpp"
+  },
+  "requirements": [
+    {
+      "id": "exact_build_identity",
+      "status": "verified",
+      "basis": "Two current hashes and independent existing-runtime inspection"
+    },
+    {
+      "id": "native_call_and_layout_abi",
+      "status": "unverified",
+      "missing": "Calling convention, parameters/return semantics, layout, ownership, failure behavior and permitted context for each required interface"
+    },
+    {
+      "id": "entity_identity_and_incarnation",
+      "status": "unverified",
+      "missing": "Stable ID/generation or a complete slot lifecycle contract"
+    },
+    {
+      "id": "entity_creation_destruction_and_reuse",
+      "status": "unverified",
+      "missing": "Gameplay object lifecycle including reuse within an allocated pool"
+    },
+    {
+      "id": "native_read_lifetime_protection",
+      "status": "unverified",
+      "missing": "Object pin/lock or confirmed serialized phase covering validation plus copy"
+    },
+    {
+      "id": "permitted_gameplay_execution_context",
+      "status": "unverified",
+      "missing": "Confirmed native subsystem context; ORIGIN callback ownership alone is insufficient"
+    },
+    {
+      "id": "local_user_to_controlled_entity",
+      "status": "unverified",
+      "missing": "Verified relationship including respawn and possession changes"
+    },
+    {
+      "id": "world_identity_and_event_provenance",
+      "status": "unverified",
+      "missing": "Actual world/session transitions, event ordering and teardown"
+    }
+  ],
+  "candidate_assessments": [
+    {
+      "name": "initialized_player / CURRENT_PLAYER",
+      "source": "engine/crates/scarlett-hle/src/modules/gameinput/native_input_subscription.rs",
+      "observed_scope": "Input readiness and keyboard device index",
+      "sufficient_for_gameplay_player_api": false
+    },
+    {
+      "name": "pc-auto-profile readiness",
+      "source": "docs/runtime/pc-auto-profile.md",
+      "observed_scope": "Hash-pinned startup local-user/profile flow",
+      "sufficient_for_gameplay_player_api": false
+    },
+    {
+      "name": "fastboot::world_at / in_world",
+      "source": "engine/crates/scarlett-gpu/src/fastboot.rs",
+      "observed_scope": "Render-target heuristic or time/frame fallback",
+      "sufficient_for_native_world_events": false
+    },
+    {
+      "name": "__XMemAllocationHooks__",
+      "source": "engine/crates/scarlett-hle/src/modules/xmem.rs",
+      "observed_scope": "Existing allocation/free interface; sole named record from bounded PE/COFF symbol extraction",
+      "sufficient_for_entity_lifetime": false
+    },
+    {
+      "name": "title_memory_reading",
+      "source": "engine/crates/scarlett-gpu/src/watch/mapping.rs",
+      "observed_scope": "Guard for participating runtime mapping changes; not all frees or object writes",
+      "sufficient_for_entity_read_pin": false
+    },
+    {
+      "name": "ORIGIN frame notification",
+      "source": "engine/crates/scarlett-gpu/src/frame.rs",
+      "observed_scope": "Synthetic frame cadence on ORIGIN caller, including token-on-timeout",
+      "sufficient_for_gameplay_safe_point": false
+    },
+    {
+      "name": "native input code guards / GuestLock",
+      "source": "engine/crates/scarlett-hle/src/modules/gameinput/native_input.rs",
+      "observed_scope": "Input callback code guards; a separate native mutex protects the input registry/queue. Gameplay entity lifetime protection is not established.",
+      "sufficient_for_gameplay_entity_abi": false,
+      "related_source": "engine/crates/scarlett-hle/src/modules/gameinput/native_input_subscription.rs"
+    },
+    {
+      "name": "native cinematic / scene candidates",
+      "source": "docs/testing/NATIVE_CINEMATIC_BENCHMARK.md",
+      "observed_scope": "Candidate discovery; no verified scene entry or scheduler ABI",
+      "sufficient_for_world_api": false
+    }
+  ],
+  "work_not_performed": [
+    "Game-object reads",
+    "Unverified native invocation",
+    "Entity creation/destruction tracing",
+    "Matching private PDB validation",
+    "Full runtime rebuild or deployment"
+  ],
+  "sources": [
+    "docs/runtime/pc-auto-profile.md",
+    "docs/testing/NATIVE_CINEMATIC_BENCHMARK.md",
+    "engine/apps/scarlett/src/inspect.rs",
+    "engine/apps/scarlett/src/run.rs",
+    "engine/crates/scarlett-loader/src/prepare.rs",
+    "engine/crates/scarlett-loader/src/windows.rs",
+    "engine/crates/scarlett-loader/src/threads.rs",
+    "engine/docs/asset-policy.md",
+    "logs/runtime-stdout-4.log (outside repository)",
+    "logs/diagnostic-report.md (outside repository)"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "source": "https://github.com/librempeg/librempeg.git",
+  "commit": "551f26ce8ef69f58306529a64e9489243c21f2e7",
+  "sdk": "C:\\Games\\GTA6.Xbox.v1.0.2.1\\Project-Asteria\\NativePC\\NativeBink\\sdk-win64",
+  "deployment": "C:\\Games\\GTA6.Xbox.v1.0.2.1\\NativeBink",
+  "files": [
+    {
+      "name": "avcodec-63.dll",
+      "sha256": "89589fbf1c21d2927ef1e05153e124cd50cd98bddbeaece38ba17d557b53f85d",
+      "size": 749056,
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "avutil-61.dll"
+      ]
+    },
+    {
+      "name": "avfilter-12.dll",
+      "sha256": "a810f82948ae6da48afcbabe20a3e9872ddc7707b8b03fa69b6ea923645cf42c",
+      "size": 715264,
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "avutil-61.dll"
+      ]
+    },
+    {
+      "name": "avformat-63.dll",
+      "sha256": "ea0dc6ce46c1c235c26cc5e4068369ed8177b87002af6d18df57437d909b3109",
+      "size": 401408,
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "avcodec-63.dll",
+        "avutil-61.dll"
+      ]
+    },
+    {
+      "name": "avutil-61.dll",
+      "sha256": "ed4d06426d52ebc8427c72baa091f15680991f97f865ce44781d1fb686e0e4c8",
+      "size": 1331200,
+      "imports": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "libwinpthread-1.dll"
+      ]
+    },
+    {
+      "name": "NativeBink.dll",
+      "sha256": "bf270e4d15e8781c74c959ce161e8a498e4708c9f1609c7193c4cddf611bdf6c",
+      "size": 32254,
+      "imports": [
+        "avcodec-63.dll",
+        "avformat-63.dll",
+        "avutil-61.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ]
+    },
+    {
+      "name": "swscale-10.dll",
+      "sha256": "76561f91d5d3adff6da5f409bed1572add363c803a92a5c2e51cc3962da124d7",
+      "size": 2295808,
+      "imports": [
+        "libgcc_s_seh-1.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "avutil-61.dll"
+      ]
+    }
+  ],
+  "license_note": "Bink2 decoder source explicitly GPL-3.0-or-later; configure reports LGPL but repository/source license takes precedence; not official RAD SDK",
+  "build_local_fix": "avfilter_FFLIBS=avutil; avcodec_FFLIBS=avfilter avutil",
+  "sample": "https://samples.mplayerhq.hu/game-formats/bink2/ge_video_86l.bk2",
+  "sample_sha256": "cc3ba4df07594c4630ba6148c09159f9ea30a33a042b10f9fb116d43928572ba",
+  "test": "exit=0\ndimensions=1024x576 fps=24/1\nframes=490 checksum=2688e90fb6231164 result=0\nPASS native file callbacks and decoded frame API\n",
+  "audio_decoders_registered_not_playback_tested": true,
+  "game_bink_abi_integrated": false,
+  "game_master_modified": false,
+  "remaining_original_dlls": [
+    "XboxBvhBuilder.dll",
+    "Bink2Scarlett.dll"
+  ],
+  "game_launched": false
+}

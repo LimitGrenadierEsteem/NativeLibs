@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(NativeAgilityProbe LANGUAGES CXX)
+add_executable(agility-probe probe.cpp)
+target_compile_features(agility-probe PRIVATE cxx_std_17)
+target_include_directories(agility-probe PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../install/include")
+target_link_libraries(agility-probe PRIVATE d3d12 dxgi)

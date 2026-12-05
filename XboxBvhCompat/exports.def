@@ -1,0 +1,23 @@
+LIBRARY PcBvhBuilder
+EXPORTS
+  ??0XboxBvhBuilder@@QEAA@PEAUID3D12Device11@@_N@Z=bvh_construct @1
+  ??1XboxBvhBuilder@@QEAA@XZ=bvh_destroy @2
+  ?BuildRaytracingAccelerationStructure@XboxBvhBuilder@@QEAAXPEAUID3D12GraphicsCommandList4@@PEBUD3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC@@IPEBUD3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_DESC@@@Z=bvh_build @3
+  ?BuildRaytracingAccelerationStructureBatched2X@XboxBvhBuilder@@QEAAXPEAUID3D12GraphicsCommandList6@@IPEBUD3D12XBOX_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_BATCHED_DESC2@@@Z=bvh_batch @4
+  ?CopyRaytracingAccelerationStructure@XboxBvhBuilder@@QEAAXPEAUID3D12GraphicsCommandList4@@_K1W4D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE@@@Z=bvh_copy_as @5
+  ?CpuValidateResultX@XboxBvhBuilder@@QEAAXPEAUID3D12GraphicsCommandList4@@PEBUD3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC@@@Z=bvh_validate_result @6
+  ?GetRaytracingAccelerationStructurePrebuildInfo@XboxBvhBuilder@@QEAAXPEBUD3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_INPUTS@@PEBUD3D12XBOX_XDXR_STREAM_DESC@@PEAUD3D12_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO@@@Z=bvh_prebuild @7
+  ?RehydrateRaytracingAccelerationStructureBatched2X@XboxBvhBuilder@@QEAAJPEAUID3D12GraphicsCommandList8@@IPEBUD3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC@@PEB_K@Z=bvh_rehydrate2 @8
+  ?RehydrateRaytracingAccelerationStructureBatchedX@XboxBvhBuilder@@QEAAJPEAUID3D12GraphicsCommandList8@@IPEBUD3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC@@@Z=bvh_rehydrate_batch @9
+  ?RehydrateRaytracingAccelerationStructureX@XboxBvhBuilder@@QEAAJPEAUID3D12Device11@@PEBUD3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC@@@Z=bvh_rehydrate @10
+  ?Set64BitMortonCodes@XboxBvhBuilder@@QEAAX_N@Z=bvh_morton @11
+  ?ValidateRehydrateAccelerationStructureBuildDesc@XboxBvhBuilder@@QEAAJPEBUD3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC@@@Z=bvh_validate_desc @12
+  ; Native PC import names preserve the same Win64 ABI and implementations.
+  PcBvhConstruct=bvh_construct @13
+  PcBvhDestroy=bvh_destroy @14
+  PcBvhBuildBatch=bvh_batch @15
+  PcBvhCopy=bvh_copy_as @16
+  PcBvhPrebuild=bvh_prebuild @17
+  PcBvhRehydrateBatch=bvh_rehydrate2 @18
+  PcBvhSetMortonCodes=bvh_morton @19
+

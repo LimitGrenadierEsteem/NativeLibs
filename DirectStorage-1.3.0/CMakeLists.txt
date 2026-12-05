@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.25)
+project(NativeStorageProbe LANGUAGES CXX)
+add_executable(storage-probe probe.cpp)
+target_compile_features(storage-probe PRIVATE cxx_std_17)
+target_include_directories(storage-probe PRIVATE sdk/native/include)
+target_link_libraries(storage-probe PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/sdk/native/lib/x64/dstorage.lib")

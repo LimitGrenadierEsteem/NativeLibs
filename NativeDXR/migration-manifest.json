@@ -1,0 +1,26 @@
+{
+  "native_dxr_library": "C:\\Games\\GTA6.Xbox.v1.0.2.1\\Project-Asteria\\NativePC\\NativeDXR\\build\\Release\\NativeDXR.dll",
+  "sha256": "9ada24e7846803582704b9e8c26e89c5f4f5280acfa770645e12daa59d467c37",
+  "probe": "exit=0\nGPU NVIDIA Quadro RTX 4000; DXR tier 12\nPASS native batch BLAS/TLAS and clone; GPU sizes 2304 2048 2304\nPASS invalid batch and unsupported deserialize rejected\n",
+  "native_api_exports": [
+    "NativeDxrGetTier",
+    "NativeDxrPrebuild",
+    "NativeDxrBuildBatch",
+    "NativeDxrCopy",
+    "NativeDxrPostbuild"
+  ],
+  "game_abi_integrated": false,
+  "unsupported": [
+    "Xbox batched descriptor ABI",
+    "Xbox XDXR stream descriptors",
+    "Xbox serialized rehydrate",
+    "Morton mode policy",
+    "guest GPU address/resource tracking"
+  ],
+  "pc_bink_candidates": [],
+  "bink_sdk_verified": false,
+  "fidelityfx_existing_probe": "exit=0\nGPU: NVIDIA Quadro RTX 4000\ncreate=0\ndispatch=0\ncenter RGB half bits: 3400 3800 3a00\nSynthetic first dispatch GPU duration: 0.643 ms\ndestroy=0\nPASS native FidelityFX 640x360 -> 1280x720 compute dispatch, fence and nine output samples\n",
+  "master_modified": false,
+  "active_removed": [],
+  "game_launched": false
+}

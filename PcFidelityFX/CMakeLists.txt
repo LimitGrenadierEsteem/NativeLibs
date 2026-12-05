@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(PcFidelityFX LANGUAGES CXX)
+set(FFX "${CMAKE_CURRENT_SOURCE_DIR}/../FidelityFX-2.4.0/FidelityFX-SDK/Kits/FidelityFX")
+add_library(PcFidelityFX SHARED bridge.cpp exports.def)
+target_compile_features(PcFidelityFX PRIVATE cxx_std_17)
+target_compile_definitions(PcFidelityFX PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+target_include_directories(PcFidelityFX PRIVATE "${FFX}/api/include" "${FFX}/upscalers/include")
+target_link_libraries(PcFidelityFX PRIVATE d3d12 dxgi)

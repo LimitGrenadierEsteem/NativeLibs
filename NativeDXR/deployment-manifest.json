@@ -1,0 +1,31 @@
+{
+  "installed": "C:\\Games\\GTA6.Xbox.v1.0.2.1\\NativeDXR.dll",
+  "sha256": "9ada24e7846803582704b9e8c26e89c5f4f5280acfa770645e12daa59d467c37",
+  "standalone_probe": "GPU NVIDIA Quadro RTX 4000; DXR tier 12\nPASS native batch BLAS/TLAS and clone; GPU sizes 2304 2048 2304\nPASS invalid batch and unsupported deserialize rejected\n",
+  "game_bvh_imports": [
+    "??0XboxBvhBuilder@@QEAA@PEAUID3D12Device11@@_N@Z",
+    "??1XboxBvhBuilder@@QEAA@XZ",
+    "?BuildRaytracingAccelerationStructureBatched2X@XboxBvhBuilder@@QEAAXPEAUID3D12GraphicsCommandList6@@IPEBUD3D12XBOX_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_BATCHED_DESC2@@@Z",
+    "?CopyRaytracingAccelerationStructure@XboxBvhBuilder@@QEAAXPEAUID3D12GraphicsCommandList4@@_K1W4D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE@@@Z",
+    "?GetRaytracingAccelerationStructurePrebuildInfo@XboxBvhBuilder@@QEAAXPEBUD3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_INPUTS@@PEBUD3D12XBOX_XDXR_STREAM_DESC@@PEAUD3D12_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO@@@Z",
+    "?RehydrateRaytracingAccelerationStructureBatched2X@XboxBvhBuilder@@QEAAJPEAUID3D12GraphicsCommandList8@@IPEBUD3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC@@PEB_K@Z",
+    "?Set64BitMortonCodes@XboxBvhBuilder@@QEAAX_N@Z"
+  ],
+  "native_exports": [
+    "NativeDxrBuildBatch",
+    "NativeDxrCopy",
+    "NativeDxrGetTier",
+    "NativeDxrPostbuild",
+    "NativeDxrPrebuild"
+  ],
+  "exact_matches": 0,
+  "active_master_modified": false,
+  "game_uses_new_dll": false,
+  "removed_xbox_dlls": [],
+  "game_launched": false,
+  "remaining": [
+    "XboxBvhBuilder.dll",
+    "amd_fidelityfx_loader_xbox.dll",
+    "Bink2Scarlett.dll"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "added": {
+    "NativeBink.dll": "a14ebcd788cdb2649dcaf3a4d946480a96038b1d83a44ee18afc080b78e2a3f6",
+    "avcodec-63.dll": "89589fbf1c21d2927ef1e05153e124cd50cd98bddbeaece38ba17d557b53f85d",
+    "avformat-63.dll": "ea0dc6ce46c1c235c26cc5e4068369ed8177b87002af6d18df57437d909b3109",
+    "avutil-61.dll": "ed4d06426d52ebc8427c72baa091f15680991f97f865ce44781d1fb686e0e4c8"
+  },
+  "bridge_load": "passed with DLL directory and System32 search",
+  "title_sha256": "d23c062693cd95ec3b91f81d75803a202045d02c7074704ebb5b69a64b940732",
+  "title_patched": false,
+  "game_launched": false
+}

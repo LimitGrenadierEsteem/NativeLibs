@@ -1,0 +1,150 @@
+# Build output
+target/
+**/target/
+
+# Game files: never commit anything from a game dump
+*.exe
+*.rpf
+*.ttpf
+*.xvc
+*.msixvc
+*.dxbc
+*.pdb
+*.dmp
+**/MicrosoftGame.config
+!runtime/xcl/tests/data/testgame/MicrosoftGame.config
+game/
+dump/
+
+# Runtime DLLs you download yourself (Agility SDK, DXC)
+*.dll
+D3D12/
+
+# Logs, caches, local config
+*.log
+logs/
+cache/
+scarlett.toml
+xcl.toml
+.env
+press.txt
+
+# Launcher
+# Source artwork and fonts are tracked; runtime output remains local.
+# Launcher QA source and reports are tracked; captured output remains local.
+
+# Private research and anything derived from a game copy: never commit
+kb-private/
+**/kb-private/
+re-*.md
+*decomp*/
+decompilation/
+graphics_research/
+corpus/
+shader-names/
+capture-*/
+captures/
+*.dump
+precompiled-dump/
+settings.xml
+
+# More: captures, shader dumps and compiled shaders, archives and game package formats
+*.cso
+*.dxil
+*.spv
+*.pix
+*.rdc
+*.etl
+*.npy
+*.pkl
+*.xvd
+*.xsp
+*.pck
+*.bin.gz
+shader-dump*/
+shaders-dump/
+dumps/
+frames/
+research/
+notes-private/
+scarlett-data/
+# Build and analysis scripts are tracked.
+
+# Vendor packages are restored from pinned upstream sources.
+/DirectStorage-1.3.0/*.nupkg
+/DirectStorage-1.3.0/sdk/
+/DirectX12-1.620.2/*.nupkg
+/DirectX12-1.620.2/agility-sdk/
+/tools/__pycache__/
+
+# Local native builds, deployment products and validation captures.
+build/
+build-*/
+build_*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+# Keep documentation distinct from CTest output (case-insensitive on Windows).
+!/docs/testing/
+/docs/testing/*
+!/docs/testing/*.md
+*.obj
+*.o
+*.lib
+*.a
+*.exp
+*.pch
+*.ilk
+*.asi
+*.bak
+*.bak-*
+*~
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vs/
+/dist/
+/**/backups/
+/**/install/
+/NativeBink/import-candidate-*/
+/NativeBink/seek-candidate/
+/NativeBink/sdk-win64/
+/NativeBink/tool-cache/
+/NativeBink/tools/
+/NativeBink/config-before-link-fix.mak
+/WindowsMemory-3.2.1/install-shared/
+/WindowsMemory-3.2.1/install-static/
+live-frames/
+*.bk2
+*.bik
+/NativeScriptHook/tools/apply_hook_042_guarded.py
+
+# Local credential material is never part of a source snapshot.
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.pfx
+*.p12
+*.key
+
+
+# Generated video probe frame captures.
+/NativeVideoD3D12Probe/*.ppm
+
+# Local native recovery snapshots.
+/NativeDXR/*-backup-*/
+
+# Generated launcher QA output (Python helpers and Markdown reports are source).
+
+# Native bridge output alongside tracked C/C++ source.
+/NativeBink/pc-bridge*/manifest.json
+/NativeBink/pc-bridge*/*.txt
+
+# Generated native bridge deployment and validation output.
+/NativeBink/pc-bridge*/deployment.json
+/NativeBink/pc-bridge*/v6-validation.json

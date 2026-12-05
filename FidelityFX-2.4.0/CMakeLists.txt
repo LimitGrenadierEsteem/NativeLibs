@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.25)
+project(NativeEffectsProbe LANGUAGES CXX)
+add_executable(effects-probe probe.cpp)
+target_compile_features(effects-probe PRIVATE cxx_std_17)
+target_include_directories(effects-probe BEFORE PRIVATE "../DirectX12-1.620.2/agility-sdk/build/native/include" "FidelityFX-SDK/Kits/FidelityFX/api/include" "FidelityFX-SDK/Kits/FidelityFX/upscalers/include")
+target_link_libraries(effects-probe PRIVATE d3d12 dxgi)

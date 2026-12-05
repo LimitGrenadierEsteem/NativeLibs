@@ -1,0 +1,15 @@
+{
+  "installed": "C:\\Games\\GTA6.Xbox.v1.0.2.1\\NativeBink\\NativeBink.dll",
+  "sha256": "a14ebcd788cdb2649dcaf3a4d946480a96038b1d83a44ee18afc080b78e2a3f6",
+  "old_sha256": "bf270e4d15e8781c74c959ce161e8a498e4708c9f1609c7193c4cddf611bdf6c",
+  "backup": "C:\\Games\\GTA6.Xbox.v1.0.2.1\\Project-Asteria\\NativePC\\NativeBink\\backups\\pre-native-bink-seek",
+  "new_exports": [
+    "NativeBinkSeekFrame",
+    "NativeBinkGetPlaneInfo",
+    "NativeBinkCopyPlane"
+  ],
+  "tests_passed": true,
+  "game_abi_integrated": false,
+  "game_launched": false,
+  "removed_xbox_dlls": []
+}

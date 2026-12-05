@@ -1,0 +1,21 @@
+[submodule "DirectStorage-1.3.0/DirectStorage"]
+	path = DirectStorage-1.3.0/DirectStorage
+	url = https://github.com/microsoft/DirectStorage.git
+[submodule "DirectX12-1.620.2/DirectX-Headers"]
+	path = DirectX12-1.620.2/DirectX-Headers
+	url = https://github.com/microsoft/DirectX-Headers.git
+[submodule "DirectXTex"]
+	path = DirectXTex
+	url = https://github.com/microsoft/DirectXTex.git
+[submodule "FidelityFX-2.4.0/FidelityFX-SDK"]
+	path = FidelityFX-2.4.0/FidelityFX-SDK
+	url = https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK.git
+[submodule "libHttpClient"]
+	path = libHttpClient
+	url = https://github.com/microsoft/libHttpClient.git
+[submodule "NativeBink/librempeg"]
+	path = NativeBink/librempeg
+	url = https://github.com/librempeg/librempeg.git
+[submodule "WindowsMemory-3.2.1/D3D12MemoryAllocator"]
+	path = WindowsMemory-3.2.1/D3D12MemoryAllocator
+	url = https://github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator.git

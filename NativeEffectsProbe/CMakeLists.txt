@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.25)
+project(NativeEffectsDispatchProbe LANGUAGES CXX)
+add_executable(native_effects_dispatch probe.cpp)
+target_compile_features(native_effects_dispatch PRIVATE cxx_std_17)
+set(FFX "${CMAKE_CURRENT_SOURCE_DIR}/../FidelityFX-2.4.0/FidelityFX-SDK/Kits/FidelityFX")
+target_include_directories(native_effects_dispatch BEFORE PRIVATE "../DirectX12-1.620.2/agility-sdk/build/native/include" "${FFX}/api/include" "${FFX}/upscalers/include")
+target_link_libraries(native_effects_dispatch PRIVATE d3d12 dxgi)
